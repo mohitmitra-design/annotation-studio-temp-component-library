@@ -1,6 +1,6 @@
 # Annotation Studio · temporary component library
 
-Source files for Annotation Studio's local components and its dev-only section, copied from the app at commit `b38c00a` (branch `feat/task-list-redesign`, 15 Dec 2026). Temporary: it will be replaced when the app's own component setup is decided.
+Source files for Annotation Studio's local components and its dev-only section, copied from the app at commit `109ea3d` (v0.3.0) (branch `feat/task-list-redesign`, 15 Dec 2026). Temporary: it will be replaced when the app's own component setup is decided.
 
 **Source only: this does not build or run on its own.** The files import parts of the app that are not here (see below). To see them working, run the Annotation Studio app with `npm run dev` and open the Dev group in the sidebar.
 

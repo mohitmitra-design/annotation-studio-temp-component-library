@@ -9,8 +9,8 @@ import { FocusCard } from "@/screens/tasks/FocusCard"
 
 import { FOCUS_CARD_STATES, SAMPLE_PERSON } from "./focus-card-samples"
 
-/** Where the code lives, for the "Open on GitHub" link. Change it when the repo moves to the LightMetrics organisation. */
-export const REPO_URL = "https://github.com/prabuddhavyas-maker/annotation-studio/blob/main/"
+/** Where the code lives, for the "Open on GitHub" link: the public temporary component library (Mohit, 15 Dec 2026), which keeps the app's paths. */
+export const REPO_URL = "https://github.com/mohitmitra-design/annotation-studio-temp-component-library/blob/main/"
 
 export interface ComponentDoc {
   id: string
