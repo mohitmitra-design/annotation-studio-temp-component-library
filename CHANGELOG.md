@@ -2,7 +2,7 @@
 
 Newest first. One "## <version> · <date>" heading per release ("## Unreleased" for work not yet tagged), then one "- " line per change, in plain words. The Dev section's Release notes page shows this file.
 
-## Unreleased
+## 0.3.1 · 15 Dec 2026
 - No sign-off: a task is completed once every event is annotated, in the table, the task page and the focus card; the Sign off button is gone
 - Recommended next task: most overdue first, then the highest % done, then the fewest events left
 - Focus card in progress: "Overdue" after the annotated date when the task is overdue
