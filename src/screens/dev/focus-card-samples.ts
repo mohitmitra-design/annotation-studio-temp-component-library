@@ -56,10 +56,14 @@ const overdueOpen: Task = {
   lastAnnotatedAt: null,
 }
 
+/** In progress and past its due date: the meta line ends "· Overdue". */
+const inProgressOverdue: Task = { ...inProgress, id: "sample-in-progress-overdue", due: "2026-11-20" }
+
 const neverStarted: Task = { ...overdueOpen, id: "sample-never-started", name: "Lane-departure spot check", done: 0, total: 28, verdicts: { correct: 0, incorrect: 0, utd: 0, flagged: 0 } }
 
 export const FOCUS_CARD_STATES: { id: string; label: string; when: string; tasks: Task[] }[] = [
   { id: "in-progress", label: "In progress", when: "The last task has events left.", tasks: [inProgress] },
+  { id: "in-progress-overdue", label: "In progress, overdue", when: "The last task has events left and is past its due date.", tasks: [inProgressOverdue] },
   { id: "completed", label: "Completed", when: "Every event in the last task is annotated; an open task is left to recommend.", tasks: [completed, overdueOpen] },
   { id: "never-started", label: "Never started", when: "Open tasks, but no decision in any of them yet.", tasks: [neverStarted] },
 ]

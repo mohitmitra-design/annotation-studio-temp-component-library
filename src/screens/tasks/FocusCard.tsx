@@ -2,8 +2,8 @@
  * Focus card — the top of the Task List, for both roles (Task List PRD, 13 Dec 2026; Paper a8U and aTE).
  *
  * Shows the person's own task they made a decision in last:
- *  - in progress: name, "<TSP> · Annotated today", the verdict bar with the split and done / total under it, Continue;
- *  - completed (every event annotated: there is no sign-off step yet, so the old "All events annotated" state is gone; Mohit, 15 Dec):
+ *  - in progress: name, "<TSP> · Annotated today" (+ " · Overdue" when it is; Mohit, 15 Dec), the verdict bar with the split and done / total under it, Continue;
+ *  - completed (every event annotated: there is no sign-off; Mohit, 15 Dec):
  *    the same, with "Completed today", and the recommended next task (most overdue first, else the open task closest
  *    to done): its name, "Overdue · 15 events left", and a full-width Start task.
  *  - never started (open tasks, no decision in any yet): the recommended next task, "<TSP> · Due <date> · Overdue · 28 events left", Start.
@@ -13,7 +13,7 @@
  *
  * Why custom: no Card component is vendored yet (shadcn Card is the next adoption step). Token utilities only,
  * so it lifts into a Card later. The verdict bar matches the Events status colours (Mohit, 14 Dec): Correct green, Incorrect red,
- * UTD amber, filled with the 300 swatches in both modes (Mohit, 15 Dec, matching Paper); each has its label, so colour is
+ * UTD amber (danger red for Incorrect is Mohit's call, 15 Dec: it overrides "danger = severity only" for verdicts), filled with the 300 swatches in both modes (Mohit, 15 Dec, matching Paper); each has its label, so colour is
  * never the only signal. The swatches are used directly until LightSpectrum has a semantic token for chart fills.
  */
 import { useNavigate } from "react-router-dom"
@@ -99,8 +99,8 @@ function NextTask({ task }: { task: Task }) {
 export function FocusCard({ tasks, me }: { tasks: Task[]; me: string }) {
   const navigate = useNavigate()
   const last = lastTouchedTask(tasks, me)
-  // every event annotated counts as completed: there is no sign-off step yet (Mohit, 15 Dec)
-  const done = last?.state === "done" || (!!last && last.done >= last.total)
+  // state is "done" once every event is annotated: there is no sign-off (Mohit, 15 Dec)
+  const done = last?.state === "done"
   const next = !last || done ? recommendNext(tasks, me, last?.id) : undefined
 
   const start = (t: Task) => {
@@ -135,6 +135,7 @@ export function FocusCard({ tasks, me }: { tasks: Task[]; me: string }) {
         <h2 className="lm-type-h5 text-foreground">{last.name}</h2>
         <span className="lm-type-text-small text-muted-foreground">
           {last.tsp} · {done ? "Completed" : "Annotated"} {when(last.lastAnnotatedAt!)}
+          {!done && taskStatus(last) === "overdue" && " · Overdue"}
         </span>
       </div>
 

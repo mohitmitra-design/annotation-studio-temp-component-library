@@ -1,6 +1,6 @@
 # Annotation Studio · temporary component library
 
-Source files for Annotation Studio's local components and its dev-only section, copied from the app at commit `109ea3d` (v0.3.0) (branch `feat/task-list-redesign`, 15 Dec 2026). Temporary: it will be replaced when the app's own component setup is decided.
+Source files for Annotation Studio's local components and its dev-only section, copied from the app at commit `1a8a7e2` (branch `feat/focus-card-followups`, PR #9, 15 Dec 2026). Temporary: it will be replaced when the app's own component setup is decided.
 
 **Source only: this does not build or run on its own.** The files import parts of the app that are not here (see below). To see them working, run the Annotation Studio app with `npm run dev` and open the Dev group in the sidebar.
 
@@ -8,7 +8,7 @@ Source files for Annotation Studio's local components and its dev-only section, 
 
 | File | What it is |
 |---|---|
-| `src/screens/tasks/FocusCard.tsx` | Focus card: the top of the Task List. States: in progress, completed (with the recommended next task), never started, hidden |
+| `src/screens/tasks/FocusCard.tsx` | Focus card: the top of the Task List. States: in progress (with " · Overdue" when overdue), completed (with the recommended next task), never started, hidden |
 | `src/screens/dev/component-docs.tsx` | The list of local components: file, states, instructions, live previews |
 | `src/screens/dev/focus-card-samples.ts` | Fixed sample tasks that put the Focus card in each state |
 | `src/screens/dev/ComponentsPage.tsx` | Dev pages: the component list and one page per component |
