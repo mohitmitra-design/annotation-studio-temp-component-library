@@ -53,7 +53,7 @@ function VerdictSplit({ task }: { task: Task }) {
   const v = task.verdicts
   const pc = (n: number) => (task.total ? (n / task.total) * 100 : 0)
   return (
-    <div className="flex min-w-(--lm-size-16) flex-1 flex-col gap-spacing-sm">
+    <div className="flex min-w-(--lm-size-16) flex-1 flex-col justify-between gap-spacing-sm pt-padding-sm">
       <div className="flex h-spacing-sm overflow-hidden rounded-full bg-muted" role="img" aria-label={`Correct ${v.correct}, incorrect ${v.incorrect}, unable to determine ${v.utd}, of ${task.total} events`}>
         {/* a 1px gap in the page colour between segments, and before the grey track; none at the end of a full bar (Mohit, 15 Dec). The border classes sit outside cn, which drops border-e-sm next to a border colour */}
         {VERDICTS.filter((x) => v[x.key] > 0).map((x) => (

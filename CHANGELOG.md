@@ -2,6 +2,9 @@
 
 Newest first. One "## <version> · <date>" heading per release ("## Unreleased" for work not yet tagged), then one "- " line per change, in plain words. The Dev section's Release notes page shows this file.
 
+## 0.3.3 · 16 Dec 2026
+- Minor UI fix applied to focus card element
+
 ## 0.3.2 · 15 Dec 2026
 - Sidebar from the LightSpectrum Storybook: open at 280px from 1440px, a 48px rail from 1280px that opens on hover, focus or Ctrl/Cmd B, and a sheet from the ☰ in the page bar below 1280px
 - RideView favicon, version and release date in the sidebar's brand row
